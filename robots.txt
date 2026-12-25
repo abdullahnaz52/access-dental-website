@@ -14,7 +14,7 @@ User-agent: AdsBot-Google
 Allow: /
 
 # Sitemap location
-Sitemap: https://accessdentalcare.in/sitemap.xml
+Sitemap: https://adcortho.in/sitemap.xml
 
 # Crawl delay for polite crawlers
 Crawl-delay: 10

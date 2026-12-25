@@ -1,0 +1,17 @@
+:root{--bg:#f3f8f7;--bg2:#e8f2f1;--bg3:#fff;--surface:#fff;--surface2:#e8f2f1;--border:#d3e5e3;--border2:#a9cfcc;--purple:#0d747c;--purple2:#0d747c;--cyan:#0d747c;--cyan2:#12949e;--gold:#0d747c;--white:#0a3237;--grey:#45676b;--grey2:#63858a;--grad:linear-gradient(135deg,#12868e,#0a5d65);--grad-rev:var(--grad);--shadow:0 10px 30px rgba(10,50,55,.1);--shadow-lg:0 30px 70px rgba(10,50,55,.18)}
+body{background:var(--bg);color:var(--white);font-family:Figtree,system-ui,sans-serif}
+h1,h2,h3,h4,.logo-top{font-family:Outfit,system-ui,sans-serif!important;letter-spacing:-.015em}
+.cursor-glow,.noise-overlay,.hero-orbs,.section-bg-glow,.footer-glow,.section-label{display:none!important}
+.grad-text{background:none;-webkit-text-fill-color:currentColor;color:var(--cyan)}
+.btn-primary,.btn-primary *,.wa-btn,.wa-btn *,.float-wa,.float-wa *,.overlay-wa,.chat-toggle,.chat-toggle *,.chat-head,.chat-head *,.user-bubble *,.social-row a:hover,.filter-btn.active,.btn-admin:not(.btn-admin-ghost){color:#fff!important}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,72px);align-items:center;min-height:auto;max-width:1280px;margin:0 auto;padding:130px 24px 72px}
+.hero h1{font-size:clamp(2.4rem,4.6vw,4rem);line-height:1.08;margin-bottom:20px}
+.hero-sub{color:var(--grey);max-width:46ch;margin:0 0 28px}
+.hero-cta{justify-content:flex-start;display:flex;flex-wrap:wrap;gap:12px}
+.hero-stage{position:relative;perspective:1100px}
+.hero-card{transform-style:preserve-3d}
+.hero-card>img{display:block;width:100%;border-radius:200px 24px 24px 24px;box-shadow:var(--shadow-lg)}
+.hero-card>img.hero-medal{border-radius:50%;box-shadow:none;position:absolute;left:-28px;bottom:-34px;width:clamp(96px,13vw,160px);transform:translateZ(70px);filter:drop-shadow(0 18px 24px rgba(10,50,55,.3))}
+.service-card,.specialist-card,.service-detail-card{transition:border-color .3s,box-shadow .3s,opacity .6s!important}
+.service-card:hover,.specialist-card:hover{box-shadow:var(--shadow-lg)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:104px}.hero-card>img.hero-medal{left:-8px}}

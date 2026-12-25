@@ -27,11 +27,11 @@ const KB = {
   },
   whitening: {
     title: '✨ Teeth Whitening',
-    text: `Our professional teeth whitening can brighten your smile by <strong>several shades</strong> in a single session.\n\n<strong>What we offer:</strong>\n• In-clinic professional whitening\n• Safe, dentist-supervised procedure\n• Long-lasting results (6–12 months with care)\n\n<strong>Tips to maintain results:</strong>\n• Avoid tea, coffee, and tobacco\n• Use whitening toothpaste\n• Rinse after coloured foods\n\n📞 <a href="https://wa.me/917051111411" target="_blank">Book your whitening session</a>`
+    text: `Our professional teeth whitening can lighten tooth shade. Results vary.\n\n<strong>What we offer:</strong>\n• In-clinic professional whitening\n• Safe, dentist-supervised procedure\n• Long-lasting results (6–12 months with care)\n\n<strong>Tips to maintain results:</strong>\n• Avoid tea, coffee, and tobacco\n• Use whitening toothpaste\n• Rinse after coloured foods\n\n📞 <a href="https://wa.me/917051111411" target="_blank">Book your whitening session</a>`
   },
   implants: {
     title: '🔩 Dental Implants',
-    text: `Dental implants are the <strong>gold standard</strong> for replacing missing teeth — they look, feel, and function like natural teeth.\n\n<strong>The process:</strong>\n1. Consultation & X-ray assessment\n2. Titanium post placed in the jawbone\n3. Healing period (2–6 months)\n4. Custom crown attached on top\n\n<strong>Benefits:</strong>\n• Permanent & durable (can last a lifetime)\n• No slipping like dentures\n• Preserves jawbone\n• Natural appearance\n\n📞 <a href="https://wa.me/917051111411" target="_blank">Ask about implant costs & eligibility</a>`
+    text: `Dental implants are a common option for replacing missing teeth — they look, feel, and function like natural teeth.\n\n<strong>The process:</strong>\n1. Consultation & X-ray assessment\n2. Titanium post placed in the jawbone\n3. Healing period (2–6 months)\n4. Custom crown attached on top\n\n<strong>Benefits:</strong>\n• Permanent & durable (can last a lifetime)\n• No slipping like dentures\n• Preserves jawbone\n• Natural appearance\n\n📞 <a href="https://wa.me/917051111411" target="_blank">Ask about implant costs & eligibility</a>`
   },
   rootcanal: {
     title: '💊 Root Canal Treatment',
@@ -39,11 +39,12 @@ const KB = {
   },
   kids: {
     title: '👶 Pediatric Dentistry',
-    text: `We provide <strong>specialised, gentle dental care for children</strong> in a friendly, stress-free environment.\n\n<strong>Services for kids:</strong>\n• First dental visit guidance (recommended by age 1)\n• Cavity prevention & fillings\n• Dental sealants\n• Fluoride treatments\n• Orthodontic assessment\n• Special care for children with special needs\n\nDr. Nida Lanker is especially known for being <strong>gentle and great with kids</strong> — many parents have praised her approach.\n\n📞 <a href="https://wa.me/917051111411" target="_blank">Schedule your child's appointment</a>`
+    text: `We provide <strong>specialised, gentle dental care for children</strong> in a friendly environment.\n\n<strong>Services for kids:</strong>\n• First dental visit guidance (recommended by age 1)\n• Cavity prevention & fillings\n• Dental sealants\n• Fluoride treatments\n• Orthodontic assessment\n• Special care for children with special needs\n\nDr. Nida Lanker is especially known for being <strong>gentle and great with kids</strong> — many parents have praised her approach.\n\n📞 <a href="https://wa.me/917051111411" target="_blank">Schedule your child's appointment</a>`
   },
   about: {
     title: '🏥 About Access Dental Care',
-    text: `<strong>Access Dental Care & Orthodontics</strong> is a premier dental clinic located in the heart of Srinagar, J&K.\n\n<strong>Why choose us?</strong>\n• 10+ years of excellence\n• 5000+ happy patients\n• Modern equipment & sterilisation standards\n• Experienced specialists — Dr. Sameer Malik & Dr. Nida Lanker\n• Treatments for all ages including children with special needs\n• Walk-ins welcome\n\n<strong>Services:</strong> Orthodontics, Implants, Root Canal, Crowns & Bridges, Whitening, Veneers, Extractions, Pediatric Dentistry`
+    text: `<strong>Access Dental Care & Orthodontics</strong> is a Dental and orthodontic clinic in Khanyar, Srinagar, J&K.\n\n<strong>About the clinic:</strong>\n• Established 2014
+• Modern equipment & sterilisation standards\n• Experienced specialists — Dr. Sameer Malik & Dr. Nida Lanker\n• Treatments for all ages including children with special needs\n• Walk-ins welcome\n\n<strong>Services:</strong> Orthodontics, Implants, Root Canal, Crowns & Bridges, Whitening, Veneers, Extractions, Pediatric Dentistry`
   },
   contact: {
     title: '📞 Contact & Location',
@@ -96,52 +97,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const syncWa  = () => { if (floatWa) floatWa.style.display = window.innerWidth <= 768 ? 'flex' : 'none'; };
   syncWa();
   window.addEventListener('resize', syncWa);
-
-  /* ── Hero slider ── */
-  const heroSlides = document.querySelectorAll('.hero-slide');
-  const heroDots   = document.querySelectorAll('.hero-dot');
-  const heroSub    = document.getElementById('heroSub');
-  const slideSubs  = [
-    'Experience modern dentistry with a personal touch. Our specialists deliver world-class care right here in Srinagar.',
-    'From traditional braces to clear aligners — cutting-edge orthodontic solutions for every age.',
-    'Our modern techniques ensure every visit is comfortable, gentle, and completely stress-free.'
-  ];
-  let currentSlide = 0;
-
-  function showSlide(n) {
-    heroSlides.forEach(s => s.classList.remove('active'));
-    heroDots.forEach(d => d.classList.remove('active'));
-    currentSlide = (n + heroSlides.length) % heroSlides.length;
-    heroSlides[currentSlide].classList.add('active');
-    heroDots[currentSlide].classList.add('active');
-    if (heroSub) {
-      heroSub.style.opacity = '0';
-      setTimeout(() => { heroSub.textContent = slideSubs[currentSlide]; heroSub.style.opacity = '1'; }, 300);
-    }
-  }
-  if (heroSub) heroSub.style.transition = 'opacity 0.4s ease';
-  heroDots.forEach((d, i) => d.addEventListener('click', () => {
-    clearInterval(slideTimer); showSlide(i);
-    slideTimer = setInterval(() => showSlide(currentSlide + 1), 5500);
-  }));
-  let slideTimer = setInterval(() => showSlide(currentSlide + 1), 5500);
-  const heroEl = document.querySelector('.hero');
-  heroEl?.addEventListener('mouseenter', () => clearInterval(slideTimer));
-  heroEl?.addEventListener('mouseleave', () => { slideTimer = setInterval(() => showSlide(currentSlide + 1), 5500); });
-
-  /* ── Testimonial slider ── */
-  const testiSlides = document.querySelectorAll('.testi-slide');
-  const tdots       = document.querySelectorAll('.tdot');
-  let currentTesti  = 0;
-  function showTesti(n) {
-    testiSlides.forEach(s => s.classList.remove('active'));
-    tdots.forEach(d => d.classList.remove('active'));
-    currentTesti = (n + testiSlides.length) % testiSlides.length;
-    testiSlides[currentTesti].classList.add('active');
-    tdots[currentTesti].classList.add('active');
-  }
-  tdots.forEach((d, i) => d.addEventListener('click', () => showTesti(i)));
-  setInterval(() => showTesti(currentTesti + 1), 6500);
 
   /* ── Scroll reveal ── */
   const revealEls = document.querySelectorAll('.reveal,.reveal-up,.reveal-left,.reveal-right');
